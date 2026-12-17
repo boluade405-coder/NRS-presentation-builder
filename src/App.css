@@ -1,0 +1,291 @@
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* ─── Lenis smooth scroll CSS hooks ─────────────── */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ─── Selection ──────────────────────────────────── */
+::selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+/* ─── Image loading fade ─────────────────────────── */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"][data-loaded],
+img:not([loading="lazy"]) {
+  opacity: 1;
+}
+
+/* ─── Text rendering ─────────────────────────────── */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Focus visible ──────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* ─── Button reset ───────────────────────────────── */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ─── Link transitions ───────────────────────────── */
+a {
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+/* ─── Swiper ─────────────────────────────────────── */
+.swiper-wrapper {
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+/* ─── Custom scrollbar — dark (sidebar / dark pages) */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d1310;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* ─── Page transitions ───────────────────────────── */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.page-enter {
+  animation: pageIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── Card stagger entrance ──────────────────────── */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+.animate-card {
+  animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Skeleton shimmer (light bg) ───────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 0px, #e4e4e4 40px, #f0f0f0 80px);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* ─── Skeleton shimmer (dark bg) ────────────────── */
+.skeleton-dark {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.09) 40px,
+    rgba(255,255,255,0.04) 80px
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* ─── Smooth scroll on main content (light) ──────── */
+.main-content {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.main-content::-webkit-scrollbar { width: 5px; }
+.main-content::-webkit-scrollbar-track { background: #f5f5f5; }
+.main-content::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
+.main-content::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.22); }
+
+/* ─── Smooth scroll on dark content (library, editor) */
+.lib-scroll {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.lib-scroll::-webkit-scrollbar { width: 4px; }
+.lib-scroll::-webkit-scrollbar-track { background: transparent; }
+.lib-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+.lib-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+/* ─── Scrollbar hide utility ─────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Notification panel scrollbar ──────────────── */
+.notif-scroll::-webkit-scrollbar { width: 4px; }
+.notif-scroll::-webkit-scrollbar-track { background: transparent; }
+.notif-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 2px; }
+.notif-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.15); }
+
+/* ─── scale-108 hover for use case images ────────── */
+.group:hover .group-hover\:scale-108 { transform: scale(1.08); }
+
+.editor-light [class*="bg-[#161b19]"],
+.editor-light [class*="bg-[#0f1512]"],
+.editor-light [class*="bg-[#111815]"],
+.editor-light [class*="bg-[#131a17]"],
+.editor-light [class*="bg-[#1e2522]"] {
+  background-color: #fff;
+}
+
+.editor-light [class*="bg-[#2a3330]"],
+.editor-light [class*="bg-white/"] {
+  background-color: #f3f4f6;
+}
+
+.editor-light [class*="border-white/"] {
+  border-color: #e5e7eb;
+}
+
+.editor-light [class~="text-white"] {
+  color: #1f2937;
+}
+
+.editor-light [class*="text-white/"] {
+  color: #64748b;
+}
+
+.editor-light .tpl-card [class~="text-white"] {
+  color: #fff;
+}
+
+.editor-light .tpl-card [class*="text-white/"] {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.editor-light .tpl-card [class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.editor-light .tpl-card [class*="border-white/"] {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.editor-light [class~="bg-black"] {
+  background-color: #000;
+}
+
+.editor-light [class~="bg-black"][class~="text-white"],
+.editor-light [class~="bg-[#B91C1C]"][class~="text-white"] {
+  color: #fff;
+}
+
+.editor-light [class~="bg-black"] [class~="text-white"] {
+  color: #fff;
+}
+
+.editor-light [class~="bg-black"] [class*="text-white/"] {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.editor-light [class~="bg-black"] .editor-tool {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.editor-light [class~="bg-black"] .editor-tool:hover:not(:disabled) {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.editor-light [class~="bg-yellow-400/20"],
+.editor-light [class~="bg-yellow-300/20"] {
+  background-color: #fef3c7;
+}
+
+.editor-light [class~="bg-red-500/20"] {
+  background-color: #fee2e2;
+}
+
+.editor-light [class~="text-yellow-400"],
+.editor-light [class~="text-yellow-100"] {
+  color: #92400e;
+}
+
+.editor-light [class~="text-red-200"],
+.editor-light [class~="text-red-300"] {
+  color: #b91c1c;
+}
+
+.editor-light .editor-tool {
+  color: #4b5563;
+}
+
+.editor-light .editor-tool:hover:not(:disabled) {
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.editor-light .editor-tool:disabled {
+  color: #9ca3af;
+}
+
+.editor-light .editor-select {
+  color: #1f2937;
+  background-color: #fff;
+  border-color: #d1d5db;
+}
+
+.editor-light *:focus-visible {
+  outline-color: rgba(185, 28, 28, 0.65);
+}
+
+.editor-light .skeleton-dark {
+  background: linear-gradient(90deg, #f3f4f6 0, #e5e7eb 40px, #f3f4f6 80px);
+}
+
+.editor-light .lib-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.editor-light .lib-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.22);
+}

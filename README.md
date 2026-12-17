@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## AI presentation builder
+
+The AI Builder uses Ollama for outline and slide-content generation. To use the GPU server's Ollama model, keep an SSH tunnel running from the development machine:
+
+```bash
+ssh -N -L 11435:127.0.0.1:11434 <user>@<gpu-server-tailscale-ip>
+```
+
+Set `OLLAMA_HOST=http://127.0.0.1:11435` and `OLLAMA_MODEL=deepseek-r1:latest` in the ignored `.env.local`, then restart the development server. The model endpoint stays private on the server; the tunnel exposes it only on the development machine's loopback interface. For a local Ollama installation instead, the default host is `http://127.0.0.1:11434`; install [Ollama](https://ollama.com/download) and pull a model with `ollama pull deepseek-r1`. The generated editable presentation is stored in the browser. Before making the app public, protect the generation endpoint with authentication and rate limits.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
